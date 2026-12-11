@@ -5,8 +5,8 @@
   "action_type": "node",
   "upstream": {
     "repository": "googleapis/release-please-action",
-    "synced_tag": "v5.0.0",
-    "synced_commit": "45996ed1f6d02564a971a2fa1b5860e934307cf7",
+    "synced_tag": "v5.0.1",
+    "synced_commit": "21a2b05a5faf3c5fea4996318c611f7d506ce848",
     "archived": false
   },
   "build": {
