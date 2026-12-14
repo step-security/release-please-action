@@ -43267,10 +43267,12 @@ var node_1 = __importDefault(__nccwpck_require__(57018));
 var type_1 = __importDefault(__nccwpck_require__(92448));
 var CommentNode = /** @class */ (function (_super) {
     __extends(CommentNode, _super);
-    function CommentNode(rawText, parentNode, range) {
+    function CommentNode(rawText, parentNode, range, rawTagName) {
         if (parentNode === void 0) { parentNode = null; }
+        if (rawTagName === void 0) { rawTagName = '!--'; }
         var _this = _super.call(this, parentNode, range) || this;
         _this.rawText = rawText;
+        _this.rawTagName = rawTagName;
         /**
          * Node Type declaration.
          * @type {Number}
@@ -43279,7 +43281,7 @@ var CommentNode = /** @class */ (function (_super) {
         return _this;
     }
     CommentNode.prototype.clone = function () {
-        return new CommentNode(this.rawText, null);
+        return new CommentNode(this.rawText, null, undefined, this.rawTagName);
     };
     Object.defineProperty(CommentNode.prototype, "text", {
         /**
@@ -43862,6 +43864,7 @@ var HTMLElement = /** @class */ (function (_super) {
     /**
      * find element by it's id
      * @param {string} id the id of the element to select
+     * @returns {HTMLElement | null} the element with the given id or null if not found
      */
     HTMLElement.prototype.getElementById = function (id) {
         var stack = [];
@@ -43899,6 +43902,7 @@ var HTMLElement = /** @class */ (function (_super) {
     /**
      * traverses the Element and its parents (heading toward the document root) until it finds a node that matches the provided selector string. Will return itself or the matching ancestor. If no such element exists, it returns null.
      * @param selector a DOMString containing a selector list
+     * @returns {HTMLElement | null} the element with the given id or null if not found
      */
     HTMLElement.prototype.closest = function (selector) {
         var mapChild = new Map();
@@ -43960,7 +43964,7 @@ var HTMLElement = /** @class */ (function (_super) {
     Object.defineProperty(HTMLElement.prototype, "firstChild", {
         /**
          * Get first child node
-         * @return {Node} first child node
+         * @return {Node | undefined} first child node; or undefined if none
          */
         get: function () {
             return this.childNodes[0];
@@ -43971,7 +43975,7 @@ var HTMLElement = /** @class */ (function (_super) {
     Object.defineProperty(HTMLElement.prototype, "lastChild", {
         /**
          * Get last child node
-         * @return {Node} last child node
+         * @return {Node | undefined} last child node; or undefined if none
          */
         get: function () {
             return (0, back_1.default)(this.childNodes);
@@ -44052,9 +44056,8 @@ var HTMLElement = /** @class */ (function (_super) {
         this.rawAttrs = Object.keys(attrs)
             .map(function (name) {
             var val = _this.quoteAttribute(attrs[name]);
-            if (val === undefined || val === 'null') {
+            if (val === 'null' || val === '""')
                 return name;
-            }
             return "".concat(name, "=").concat(val);
         })
             .join(' ');
@@ -44069,7 +44072,7 @@ var HTMLElement = /** @class */ (function (_super) {
     };
     /**
      * Get an attribute
-     * @return {string} value of the attribute
+     * @return {string | undefined} value of the attribute; or undefined if not exist
      */
     HTMLElement.prototype.getAttribute = function (key) {
         return this.attrs[key.toLowerCase()];
@@ -44628,6 +44631,7 @@ var TextNode = /** @class */ (function (_super) {
          * @type {Number}
          */
         _this.nodeType = type_1.default.TEXT_NODE;
+        _this.rawTagName = '';
         _this._rawText = rawText;
         return _this;
     }
