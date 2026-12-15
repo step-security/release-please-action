@@ -1,15 +1,51 @@
 [[IgnoredVulns]]
 id = "GHSA-73rr-hh4g-fpgx"
-reason = "dev-only dependency (diff), not included in bundled action code"
+reason = "dev-only dependency (diff via mocha), not included in bundled action code"
+
+[[IgnoredVulns]]
+id = "GHSA-3g3m-2fjr-6pw4"
+reason = "dev-only dependency (glob via mocha), not included in bundled action code"
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+reason = "dev-only dependency (glob via mocha and c8), not included in bundled action code"
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "dev-only dependency (minimatch via mocha), not included in bundled action code"
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+reason = "dev-only dependency (minimatch via mocha), not included in bundled action code"
 
 [[IgnoredVulns]]
 id = "GHSA-5c6j-r48x-rmvq"
-reason = "dev-only dependency (serialize-javascript), not included in bundled action code"
+reason = "dev-only dependency (serialize-javascript via mocha), not included in bundled action code"
+
+[[IgnoredVulns]]
+id = "GHSA-m5mm-p8h7-m29v"
+reason = "dev-only dependency (serialize-javascript via mocha), not included in bundled action code"
 
 [[IgnoredVulns]]
 id = "GHSA-qj8w-gfj5-8c6v"
-reason = "dev-only dependency (serialize-javascript), not included in bundled action code"
+reason = "dev-only dependency (serialize-javascript via mocha), not included in bundled action code"
 
 [[IgnoredVulns]]
 id = "GHSA-52f5-9888-hmc6"
-reason = "dev-only dependency (tmp), not included in bundled action code"
+reason = "dev-only dependency (tmp via gts → inquirer → external-editor), not included in bundled action code"
+
+[[IgnoredVulns]]
+id = "GHSA-ph9p-34f9-6g65"
+reason = "dev-only dependency (tmp via gts → inquirer → external-editor), not included in bundled action code"
+
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942"
+reason = "css-what is bundled via release-please → node-html-parser → css-select, but all CSS selectors are hardcoded in release-please source — not from external input — so the ReDoS is not reachable"
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4"
+reason = "css-what is bundled via release-please → node-html-parser → css-select, but all CSS selectors are hardcoded in release-please source — not from external input — so the ReDoS is not reachable"
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff"
+reason = "css-what is bundled via release-please → node-html-parser → css-select, but all CSS selectors are hardcoded in release-please source — not from external input — so the ReDoS is not reachable"
